@@ -175,7 +175,7 @@ class Str
      * @param string|null $encoding
      * @return int
      */
-    public static function length(string $value, string $encoding = null): int
+    public static function length(string $value, ?string $encoding = null): int
     {
         if ($encoding) {
             return mb_strlen($value, $encoding);
@@ -238,7 +238,7 @@ class Str
      * @param string|null $default
      * @return array
      */
-    public static function parseCallback(string $callback, string $default = null)
+    public static function parseCallback(string $callback, ?string $default = null)
     {
         return static::contains($callback, '@') ? explode('@', $callback, 2) : [$callback, $default];
     }
@@ -479,7 +479,7 @@ class Str
      * @param int|null $length
      * @return string
      */
-    public static function substr(string $string, int $start, int $length = null)
+    public static function substr(string $string, int $start, ?int $length = null)
     {
         return mb_substr($string, $start, $length, 'UTF-8');
     }
